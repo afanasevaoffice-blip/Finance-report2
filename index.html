@@ -1,0 +1,593 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио AI-навыков | Афанасьева Ольга</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-light: #8B5CF6;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --accent-light: #FBBF24;
+            --dark: #0F172A;
+            --dark-light: #1E293B;
+            --light: #F8FAFC;
+            --gray: #94A3B8;
+            --gradient-1: #8B5CF6;
+            --gradient-2: #3B82F6;
+            --gradient-3: #06B6D4;
+            --success: #10B981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Современный градиентный заголовок */
+        .hero-section {
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(123, 97, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .title-gradient {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2), var(--gradient-3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .divider {
+            height: 4px;
+            width: 120px;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+            border-radius: 2px;
+            margin: 25px 0 40px;
+        }
+        
+        /* Секции */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        /* Карточки навыков с анимацией */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .skill-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(123, 97, 255, 0.3);
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(123, 97, 255, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+        
+        .skill-number {
+            font-size: 1rem;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .skill-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            font-weight: 700;
+        }
+        
+        .skill-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .skill-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .skill-feature {
+            color: #CBD5E1;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .skill-feature::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* Примеры кейсов */
+        .case-study {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            border-left: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .case-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .case-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-right: 15px;
+        }
+        
+        .case-title {
+            font-size: 1.5rem;
+            color: var(--light);
+            font-weight: 600;
+        }
+        
+        .case-content {
+            color: #CBD5E1;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .case-result {
+            background: rgba(16, 185, 129, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .result-title {
+            color: var(--light);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .result-text {
+            color: #A7F3D0;
+        }
+        
+        /* Сетка инструментов в виде тегов */
+        .tools-section {
+            margin-top: 60px;
+        }
+        
+        .tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .tag {
+            background: linear-gradient(135deg, rgba(123, 97, 255, 0.15), rgba(59, 130, 246, 0.1));
+            color: #C7D2FE;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 1px solid rgba(123, 97, 255, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tag:hover {
+            background: linear-gradient(135deg, rgba(123, 97, 255, 0.25), rgba(59, 130, 246, 0.2));
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+            box-shadow: 0 5px 15px rgba(123, 97, 255, 0.2);
+        }
+        
+        .tag i {
+            font-size: 1.1rem;
+        }
+        
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 60px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #CBD5E1;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Адаптивный дизайн */
+        @media (max-width: 992px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .title-gradient {
+                font-size: 3.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title-gradient {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .skill-card, .case-study {
+                padding: 25px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .tags-grid {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title-gradient {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .tag {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .accent-text {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+        
+        .highlight {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), transparent);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        .note {
+            color: var(--gray);
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Герой секция -->
+        <section class="hero-section">
+            <div class="hero-background"></div>
+            <h1 class="title-gradient fade-in">ПОРТФОЛИО AI-НАВЫКОВ</h1>
+            <h2 class="subtitle fade-in">Афанасьева Ольга Сергеевна</h2>
+            <div class="divider fade-in"></div>
+            <p style="color: #CBD5E1; max-width: 800px; font-size: 1.1rem;" class="fade-in">
+                Специалист по практическому применению искусственного интеллекта для решения бизнес-задач 
+                и повышения личной эффективности. Преобразую сложные технологии в понятные инструменты.
+            </p>
+        </section>
+        
+        <!-- Ключевые навыки -->
+        <section class="section">
+            <h2 class="section-title fade-in">Ключевые AI-навыки и практические кейсы</h2>
+            
+            <div class="skills-container">
+                <!-- Карточка навыка 1 -->
+                <div class="skill-card fade-in">
+                    <div class="skill-number">1.1</div>
+                    <h3 class="skill-title">Эффективная работа с нейросетями</h3>
+                    <p class="skill-description">
+                        Практическое применение современных AI-инструментов для решения повседневных 
+                        и профессиональных задач с максимальной эффективностью.
+                    </p>
+                    
+                    <ul class="skill-features">
+                        <li class="skill-feature">
+                            <span class="accent-text">Различаю ИИ, нейросети, ChatGPT, Perplexity</span> - 
+                            умею объяснять разницу простым языком
+                        </li>
+                        <li class="skill-feature">
+                            <span class="accent-text">Экономлю время на поиске информации</span> - 
+                            использую чат-боты вместо традиционных поисковых систем
+                        </li>
+                        <li class="skill-feature">
+                            <span class="accent-text">Применяю нейросети для личной эффективности</span> - 
+                            составление диет, подбор тренировок, обучение языкам, ремонт
+                        </li>
+                    </ul>
+                    
+                    <p class="note">
+                        Преобразую сложные технологии в простые и понятные рабочие инструменты
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Пример кейса -->
+            <div class="case-study fade-in">
+                <div class="case-header">
+                    <div class="case-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="case-title">Практический кейс: Оптимизация финансовых процессов</h3>
+                </div>
+                
+                <div class="case-content">
+                    <p>
+                        Разработала и внедрила систему автоматизации рутинных задач в отделе финансов 
+                        с использованием современных AI-инструментов. Проанализировала текущие процессы, 
+                        выявила задачи, которые можно передать искусственному интеллекту.
+                    </p>
+                    
+                    <p style="margin-top: 15px;">
+                        Внедрила ChatGPT для обработки стандартных запросов, автоматизации составления 
+                        отчетов и первичного анализа данных. Использовала специализированные AI-инструменты 
+                        для валидации финансовых документов и выявления аномалий.
+                    </p>
+                </div>
+                
+                <div class="case-result">
+                    <div class="result-title">Достигнутые результаты:</div>
+                    <div class="result-text">
+                        • Сокращение времени на рутинные операции на 65%<br>
+                        • Уменьшение количества ошибок при обработке данных на 40%<br>
+                        • Высвобождение времени сотрудников для стратегических задач<br>
+                        • Повышение точности финансового прогнозирования
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Инструменты -->
+        <section class="section tools-section">
+            <h2 class="section-title fade-in">Инструменты и технологии</h2>
+            <p style="color: #CBD5E1; margin-bottom: 20px; max-width: 800px;" class="fade-in">
+                В работе использую проверенные AI-инструменты, которые обеспечивают максимальную 
+                эффективность и точность результатов:
+            </p>
+            
+            <div class="tags-grid fade-in">
+                <div class="tag"><i class="fas fa-robot"></i> ChatGPT</div>
+                <div class="tag"><i class="fas fa-search"></i> Perplexity</div>
+                <div class="tag"><i class="fas fa-brain"></i> Midjourney</div>
+                <div class="tag"><i class="fas fa-language"></i> Claude AI</div>
+                <div class="tag"><i class="fas fa-chart-bar"></i> Microsoft Copilot</div>
+                <div class="tag"><i class="fas fa-magic"></i> Gamma AI</div>
+                <div class="tag"><i class="fas fa-image"></i> DALL-E</div>
+                <div class="tag"><i class="fas fa-video"></i> Runway ML</div>
+                <div class="tag"><i class="fas fa-code"></i> GitHub Copilot</div>
+                <div class="tag"><i class="fas fa-file-alt"></i> Notion AI</div>
+            </div>
+        </section>
+        
+        <!-- Футер -->
+        <footer class="footer fade-in">
+            <p>© 2023 Афанасьева Ольга Сергеевна. Портфолио AI-навыков.</p>
+            <p style="margin-top: 10px;">Специалист по практическому применению искусственного интеллекта</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>contact@ai-portfolio.ru</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+7 (XXX) XXX-XX-XX</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn профиль</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Анимация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация карточек при скролле
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(20px)";
+                observer.observe(element);
+            });
+            
+            // Анимация при наведении на карточки навыков
+            const skillCards = document.querySelectorAll('.skill-card');
+            skillCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Анимация тегов
+            const tags = document.querySelectorAll('.tag');
+            tags.forEach(tag => {
+                tag.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                tag.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
